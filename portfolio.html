@@ -1,0 +1,1562 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products — LHM Computer</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@700;900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* ── Portfolio-specific styles ── */
+      .portfolio-layout {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        gap: 28px;
+        max-width: 1360px;
+        margin: 0 auto;
+        padding: 40px 28px;
+      }
+
+      /* ── Sidebar ── */
+      .sidebar {
+        position: sticky;
+        top: 80px;
+        height: fit-content;
+      }
+      .sidebar-block {
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+      .sidebar-title {
+        font-family: "Rajdhani", sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--blue);
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .sidebar-title::before {
+        content: "";
+        width: 3px;
+        height: 12px;
+        background: var(--blue);
+        border-radius: 2px;
+        box-shadow: 0 0 6px var(--blue);
+        flex-shrink: 0;
+      }
+      .cat-filter-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .cat-filter-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-family: "Rajdhani", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted2);
+        letter-spacing: 0.4px;
+        transition:
+          background 0.2s,
+          color 0.2s;
+        border: 1px solid transparent;
+      }
+      .cat-filter-item:hover {
+        background: var(--bg4);
+        color: var(--white);
+      }
+      .cat-filter-item.active {
+        background: rgba(59, 130, 246, 0.1);
+        border-color: rgba(59, 130, 246, 0.25);
+        color: var(--blue-g);
+      }
+      .cat-filter-count {
+        font-size: 10px;
+        background: var(--bg4);
+        color: var(--muted);
+        padding: 2px 7px;
+        border-radius: 10px;
+        font-family: "Inter", sans-serif;
+        font-weight: 600;
+        min-width: 28px;
+        text-align: center;
+        border: 1px solid var(--border2);
+      }
+      .cat-filter-item.active .cat-filter-count {
+        background: rgba(59, 130, 246, 0.15);
+        color: var(--blue-g);
+        border-color: rgba(59, 130, 246, 0.3);
+      }
+
+      /* Price range */
+      .price-range-wrap {
+        margin-top: 4px;
+      }
+      .price-inputs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .price-input {
+        background: var(--bg4);
+        border: 1px solid var(--border2);
+        border-radius: 8px;
+        padding: 8px 10px;
+        font-size: 12px;
+        color: var(--text);
+        font-family: "Inter", sans-serif;
+        outline: none;
+        width: 100%;
+        transition: border-color 0.2s;
+      }
+      .price-input:focus {
+        border-color: var(--blue);
+      }
+      .price-slider {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 3px;
+        background: var(--border2);
+        border-radius: 2px;
+        outline: none;
+        margin-top: 12px;
+      }
+      .price-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--blue);
+        cursor: pointer;
+        box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+      }
+
+      /* Brand checkboxes */
+      .brand-check-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .brand-check-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        font-size: 13px;
+        color: var(--muted2);
+        font-family: "Rajdhani", sans-serif;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+        transition: color 0.2s;
+      }
+      .brand-check-item:hover {
+        color: var(--white);
+      }
+      .brand-check-item input[type="checkbox"] {
+        accent-color: var(--blue);
+        width: 14px;
+        height: 14px;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .brand-check-item span {
+        flex: 1;
+      }
+
+      /* ── Main content ── */
+      .portfolio-main {
+      }
+
+      /* toolbar */
+      .portfolio-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+      .toolbar-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .result-count {
+        font-size: 13px;
+        color: var(--muted2);
+        font-family: "Rajdhani", sans-serif;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+      }
+      .result-count strong {
+        color: var(--blue-g);
+        font-weight: 700;
+      }
+      .toolbar-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .sort-select {
+        background: var(--bg3);
+        border: 1px solid var(--border2);
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-size: 12px;
+        color: var(--text);
+        font-family: "Rajdhani", sans-serif;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        outline: none;
+        cursor: pointer;
+        transition: border-color 0.2s;
+        appearance: none;
+        padding-right: 30px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+      }
+      .sort-select:focus {
+        border-color: var(--blue);
+      }
+      .view-toggle {
+        display: flex;
+        border: 1px solid var(--border2);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .view-btn {
+        background: var(--bg3);
+        border: none;
+        color: var(--muted);
+        width: 34px;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .view-btn.active {
+        background: var(--blue);
+        color: #fff;
+      }
+      .view-btn svg {
+        width: 15px;
+        height: 15px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+      }
+
+      /* search bar in toolbar */
+      .toolbar-search {
+        position: relative;
+        flex: 1;
+        max-width: 260px;
+      }
+      .toolbar-search input {
+        width: 100%;
+        background: var(--bg3);
+        border: 1px solid var(--border2);
+        border-radius: 8px;
+        padding: 8px 12px 8px 34px;
+        font-size: 12.5px;
+        color: var(--text);
+        font-family: "Inter", sans-serif;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .toolbar-search input:focus {
+        border-color: var(--blue);
+      }
+      .toolbar-search input::placeholder {
+        color: var(--muted);
+      }
+      .toolbar-search svg {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 14px;
+        height: 14px;
+        stroke: var(--muted);
+        fill: none;
+        stroke-width: 1.8;
+        pointer-events: none;
+      }
+
+      /* Tab filter pills */
+      .tab-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      .tab-pill {
+        background: var(--bg3);
+        border: 1px solid var(--border2);
+        color: var(--muted2);
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        font-family: "Rajdhani", sans-serif;
+        text-transform: uppercase;
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+      .tab-pill:hover {
+        background: var(--bg4);
+        color: var(--white);
+        border-color: var(--border2);
+      }
+      .tab-pill.active {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: #fff;
+        box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
+      }
+
+      /* Portfolio grid — 3 col */
+      #portfolioGrid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      #portfolioGrid.view-list {
+        grid-template-columns: 1fr;
+      }
+      #portfolioGrid.view-list .prod-card {
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+        padding: 16px 20px;
+      }
+      #portfolioGrid.view-list .prod-img-wrap {
+        width: 120px;
+        height: 90px;
+        flex-shrink: 0;
+        margin-bottom: 0;
+      }
+      #portfolioGrid.view-list .prod-brand {
+        margin-bottom: 3px;
+      }
+      #portfolioGrid.view-list .prod-name {
+        font-size: 13px;
+        margin-bottom: 6px;
+      }
+      #portfolioGrid.view-list .prod-price {
+        font-size: 15px;
+        margin-bottom: 0;
+      }
+      #portfolioGrid.view-list .prod-actions {
+        margin-left: auto;
+        flex-direction: column;
+        width: 120px;
+        flex-shrink: 0;
+        gap: 6px;
+      }
+      #portfolioGrid.view-list .prod-actions .btn-icon {
+        display: none;
+      }
+      #portfolioGrid.view-list .btn-details {
+        width: 100%;
+        white-space: nowrap;
+      }
+
+      /* empty state */
+      .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 80px 20px;
+        color: var(--muted);
+      }
+      .empty-state svg {
+        width: 48px;
+        height: 48px;
+        stroke: var(--muted);
+        fill: none;
+        stroke-width: 1.4;
+        margin: 0 auto 16px;
+        display: block;
+        opacity: 0.5;
+      }
+      .empty-state p {
+        font-size: 14px;
+        color: var(--muted);
+        font-family: "Rajdhani", sans-serif;
+        letter-spacing: 0.5px;
+      }
+
+      /* pagination */
+      .pagination {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 36px;
+        padding-bottom: 4px;
+      }
+      .pg-btn {
+        min-width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: var(--bg3);
+        border: 1px solid var(--border2);
+        color: var(--muted2);
+        font-size: 12.5px;
+        font-weight: 600;
+        font-family: "Rajdhani", sans-serif;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 10px;
+        transition: all 0.2s;
+      }
+      .pg-btn:hover {
+        border-color: var(--blue);
+        color: var(--white);
+      }
+      .pg-btn.active {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: #fff;
+        box-shadow: 0 0 12px rgba(59, 130, 246, 0.35);
+      }
+      .pg-btn svg {
+        width: 14px;
+        height: 14px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+      }
+      .pg-btn:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+
+      /* promo banner */
+      .promo-banner {
+        background: linear-gradient(
+          135deg,
+          #0f1f3d 0%,
+          #1d4ed8 50%,
+          #0f1f3d 100%
+        );
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        border-radius: 16px;
+        padding: 24px 28px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        position: relative;
+        overflow: hidden;
+      }
+      .promo-banner::before {
+        content: "";
+        position: absolute;
+        right: -60px;
+        top: -60px;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(96, 165, 250, 0.2),
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .promo-left {
+      }
+      .promo-tag {
+        font-family: "Rajdhani", sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--cyan);
+        margin-bottom: 5px;
+      }
+      .promo-title {
+        font-family: "Orbitron", sans-serif;
+        font-size: 16px;
+        font-weight: 900;
+        color: var(--white);
+        letter-spacing: 1px;
+        margin-bottom: 4px;
+      }
+      .promo-sub {
+        font-size: 12.5px;
+        color: rgba(226, 232, 240, 0.75);
+      }
+      .promo-cta {
+        background: var(--white);
+        color: var(--blue-d);
+        border: none;
+        padding: 10px 22px;
+        border-radius: 8px;
+        font-family: "Rajdhani", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+      }
+      .promo-cta:hover {
+        background: var(--blue-g);
+        color: var(--white);
+        transform: translateY(-1px);
+      }
+
+      /* tag active filters */
+      .active-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+        min-height: 0;
+      }
+      .active-filter-tag {
+        background: rgba(59, 130, 246, 0.12);
+        border: 1px solid rgba(59, 130, 246, 0.25);
+        color: var(--blue-g);
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        font-family: "Rajdhani", sans-serif;
+        letter-spacing: 0.5px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .active-filter-tag:hover {
+        background: rgba(239, 68, 68, 0.12);
+        border-color: rgba(239, 68, 68, 0.3);
+        color: #f87171;
+      }
+      .active-filter-tag span {
+        font-size: 13px;
+        line-height: 1;
+      }
+
+      @media (max-width: 900px) {
+        .portfolio-layout {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          position: static;
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 12px;
+        }
+        #portfolioGrid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 560px) {
+        .sidebar {
+          grid-template-columns: 1fr;
+        }
+        #portfolioGrid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .portfolio-toolbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .toolbar-search {
+          max-width: 100%;
+          width: 100%;
+        }
+        .promo-banner {
+          flex-direction: column;
+          text-align: center;
+        }
+        .promo-cta {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <span><span class="topbar-dot"></span>Open Now</span>
+        <span>Sales: 096 881 2310 &nbsp;|&nbsp; 099 918 215</span>
+        <span>Service: 078 888 332 &nbsp;|&nbsp; 087 504 878</span>
+      </div>
+      <div class="topbar-right">
+        <a href="services.html">Service Center</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Help</a>
+        <a href="#">Login</a>
+      </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav>
+      <div class="nav-inner">
+        <a class="logo" href="index.html"
+          >LHM<span>.</span><sub>Computer</sub></a
+        >
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="portfolio.html" class="active">Products</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="portfolio.html" class="nav-promo">Promotion</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div style="flex: 1"></div>
+        <div class="nav-icons">
+          <button class="nav-btn" title="Search">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+          </button>
+          <button class="nav-btn" title="Cart">
+            <svg viewBox="0 0 24 24">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span class="badge cart-badge">0</span>
+          </button>
+          <button class="nav-btn" title="Wishlist">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+            <span class="badge">0</span>
+          </button>
+          <button class="nav-btn" title="Account">
+            <svg viewBox="0 0 24 24">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a><span>›</span><span>Products</span>
+      </div>
+      <h1>Our <span>Products</span></h1>
+      <p>
+        ស្វែងរកផលិតផលបច្ចេកវិទ្យាចុងក្រោយបំផុត — ថ្លៃសម, ការធានាពិតប្រាកដ,
+        ដឹកជញ្ជូនទូទាំងប្រទេស
+      </p>
+    </div>
+
+    <!-- BRAND MARQUEE -->
+    <div class="marquee-bar">
+      <div class="marquee-track" id="marquee"></div>
+    </div>
+
+    <!-- PORTFOLIO LAYOUT -->
+    <div class="portfolio-layout">
+      <!-- ── SIDEBAR ── -->
+      <aside class="sidebar">
+        <!-- Categories -->
+        <div class="sidebar-block">
+          <div class="sidebar-title">Categories</div>
+          <div class="cat-filter-list" id="catFilterList">
+            <div
+              class="cat-filter-item active"
+              data-cat="all"
+              onclick="filterByCategory('all', this)">
+              <span>All Products</span>
+              <span class="cat-filter-count" id="count-all">16</span>
+            </div>
+            <div
+              class="cat-filter-item"
+              data-cat="Laptop"
+              onclick="filterByCategory('Laptop', this)">
+              <span>Laptops</span>
+              <span class="cat-filter-count" id="count-Laptop">—</span>
+            </div>
+            <div
+              class="cat-filter-item"
+              data-cat="Mouse"
+              onclick="filterByCategory('Mouse', this)">
+              <span>Mouse</span>
+              <span class="cat-filter-count" id="count-Mouse">—</span>
+            </div>
+            <div
+              class="cat-filter-item"
+              data-cat="Monitor"
+              onclick="filterByCategory('Monitor', this)">
+              <span>Monitors</span>
+              <span class="cat-filter-count" id="count-Monitor">—</span>
+            </div>
+            <div
+              class="cat-filter-item"
+              data-cat="Headset"
+              onclick="filterByCategory('Headset', this)">
+              <span>Headsets</span>
+              <span class="cat-filter-count" id="count-Headset">—</span>
+            </div>
+            <div
+              class="cat-filter-item"
+              data-cat="Networking"
+              onclick="filterByCategory('Networking', this)">
+              <span>Networking</span>
+              <span class="cat-filter-count" id="count-Networking">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Price Range -->
+        <div class="sidebar-block">
+          <div class="sidebar-title">Price Range</div>
+          <div class="price-range-wrap">
+            <input
+              type="range"
+              class="price-slider"
+              id="priceSlider"
+              min="0"
+              max="1500"
+              value="1500"
+              oninput="onPriceSlide(this.value)" />
+            <div class="price-inputs">
+              <input
+                class="price-input"
+                type="number"
+                id="priceMin"
+                placeholder="$0"
+                value="0"
+                min="0"
+                max="1500"
+                oninput="onPriceInput()" />
+              <input
+                class="price-input"
+                type="number"
+                id="priceMax"
+                placeholder="$1500"
+                value="1500"
+                min="0"
+                max="1500"
+                oninput="onPriceInput()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Brand Filter -->
+        <div class="sidebar-block">
+          <div class="sidebar-title">Brands</div>
+          <div class="brand-check-list" id="brandCheckList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Type Filter -->
+        <div class="sidebar-block">
+          <div class="sidebar-title">Type</div>
+          <div class="cat-filter-list">
+            <div
+              class="cat-filter-item active"
+              data-type="all"
+              onclick="filterByType('all', this)">
+              <span>All Types</span>
+            </div>
+            <div
+              class="cat-filter-item"
+              data-type="new"
+              onclick="filterByType('new', this)">
+              <span>🟢 New Arrivals</span>
+            </div>
+            <div
+              class="cat-filter-item"
+              data-type="sale"
+              onclick="filterByType('sale', this)">
+              <span>🟡 On Sale</span>
+            </div>
+            <div
+              class="cat-filter-item"
+              data-type="hot"
+              onclick="filterByType('hot', this)">
+              <span>🔴 Hot Deals</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reset button -->
+        <button
+          onclick="resetFilters()"
+          style="
+            width: 100%;
+            background: var(--bg3);
+            border: 1px solid var(--border2);
+            color: var(--muted2);
+            padding: 11px;
+            border-radius: 10px;
+            font-family: &quot;Rajdhani&quot;, sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+          "
+          onmouseover="
+            this.style.borderColor = 'var(--blue)';
+            this.style.color = 'var(--blue-g)';
+          "
+          onmouseout="
+            this.style.borderColor = 'var(--border2)';
+            this.style.color = 'var(--muted2)';
+          ">
+          ↺ Reset Filters
+        </button>
+      </aside>
+
+      <!-- ── MAIN ── -->
+      <div class="portfolio-main">
+        <!-- Promo Banner -->
+        <div class="promo-banner">
+          <div class="promo-left">
+            <div class="promo-tag">Limited Time Offer</div>
+            <div class="promo-title">Up to 20% OFF Gaming Laptops</div>
+            <div class="promo-sub">
+              Use code <strong style="color: var(--cyan)">LHM 2026</strong> at
+              checkout — ends this weekend
+            </div>
+          </div>
+          <button class="promo-cta">Shop Deals</button>
+        </div>
+
+        <!-- Tab pills -->
+        <div class="tab-row" id="tabRow">
+          <div
+            class="tab-pill active"
+            data-tab="all"
+            onclick="handleTab('all', this)">
+            All
+          </div>
+          <div
+            class="tab-pill"
+            data-tab="laptop"
+            onclick="handleTab('laptop', this)">
+            Laptops
+          </div>
+          <div
+            class="tab-pill"
+            data-tab="gaming"
+            onclick="handleTab('gaming', this)">
+            Gaming
+          </div>
+          <div
+            class="tab-pill"
+            data-tab="accessories"
+            onclick="handleTab('accessories', this)">
+            Accessories
+          </div>
+          <div
+            class="tab-pill"
+            data-tab="networking"
+            onclick="handleTab('networking', this)">
+            Networking
+          </div>
+        </div>
+
+        <!-- Active filters tags -->
+        <div class="active-filters" id="activeFilters"></div>
+
+        <!-- Toolbar -->
+        <div class="portfolio-toolbar">
+          <div class="toolbar-left">
+            <div class="toolbar-search">
+              <svg viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
+              </svg>
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Search products…"
+                oninput="onSearch(this.value)" />
+            </div>
+            <div class="result-count" id="resultCount">
+              Showing <strong>16</strong> products
+            </div>
+          </div>
+          <div class="toolbar-right">
+            <select
+              class="sort-select"
+              id="sortSelect"
+              onchange="onSort(this.value)">
+              <option value="default">Sort: Default</option>
+              <option value="price-asc">Price: Low → High</option>
+              <option value="price-desc">Price: High → Low</option>
+              <option value="brand">Brand A–Z</option>
+              <option value="new">New Arrivals First</option>
+              <option value="sale">On Sale First</option>
+            </select>
+            <div class="view-toggle">
+              <button
+                class="view-btn active"
+                id="viewGrid"
+                onclick="setView('grid')"
+                title="Grid view">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="7" height="7" />
+                  <rect x="14" y="3" width="7" height="7" />
+                  <rect x="3" y="14" width="7" height="7" />
+                  <rect x="14" y="14" width="7" height="7" />
+                </svg>
+              </button>
+              <button
+                class="view-btn"
+                id="viewList"
+                onclick="setView('list')"
+                title="List view">
+                <svg viewBox="0 0 24 24">
+                  <line x1="8" y1="6" x2="21" y2="6" />
+                  <line x1="8" y1="12" x2="21" y2="12" />
+                  <line x1="8" y1="18" x2="21" y2="18" />
+                  <line x1="3" y1="6" x2="3.01" y2="6" />
+                  <line x1="3" y1="12" x2="3.01" y2="12" />
+                  <line x1="3" y1="18" x2="3.01" y2="18" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="portfolioGrid"></div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-brands">
+        <span class="fb">Panasonic</span><span class="fb">TP-Link</span>
+        <span class="fb">MikroTik</span><span class="fb">Canon</span>
+        <span class="fb">Logitech</span><span class="fb">Onten</span>
+        <span class="fb">ASUS</span><span class="fb">MSI</span>
+        <span class="fb">Lenovo</span><span class="fb">HP</span>
+      </div>
+      <div class="footer-social">
+        <h3>Social Media</h3>
+        <div class="soc-icons">
+          <div class="soc-icon">
+            <svg viewBox="0 0 24 24" fill="#ef4444">
+              <path
+                d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.57 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.96-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+              <polygon
+                fill="#fff"
+                points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" />
+            </svg>
+            <span>YouTube</span>
+          </div>
+          <div class="soc-icon">
+            <svg viewBox="0 0 24 24" fill="#2AABEE">
+              <path
+                d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z" />
+            </svg>
+            <span>Telegram</span>
+          </div>
+          <div class="soc-icon">
+            <svg viewBox="0 0 24 24" fill="#1877F2">
+              <path
+                d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796V24C19.612 23.094 24 18.1 24 12.073z" />
+            </svg>
+            <span>Facebook</span>
+          </div>
+          <div class="soc-icon">
+            <svg viewBox="0 0 24 24" fill="#fff">
+              <path
+                d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V9.8a8.18 8.18 0 0 0 4.78 1.52V7.87a4.85 4.85 0 0 1-1.01-.18z" />
+            </svg>
+            <span>TikTok</span>
+          </div>
+          <div class="soc-icon">
+            <svg viewBox="0 0 24 24" fill="#fff">
+              <path
+                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+            <span>Twitter</span>
+          </div>
+          <div class="soc-icon">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="url(#igp)"
+              stroke-width="1.8">
+              <defs>
+                <linearGradient id="igp" x1="0" y1="24" x2="24" y2="0">
+                  <stop offset="0%" stop-color="#f09433" />
+                  <stop offset="50%" stop-color="#dc2743" />
+                  <stop offset="100%" stop-color="#bc1888" />
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+            <span>Instagram</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-grid">
+        <div>
+          <span class="f-logo">LHM <span>.</span></span>
+          <div class="f-sub">Computer</div>
+          <div class="f-hours">
+            Opening Hours:<br />Every Day, 8:00 AM to 6:00 PM.
+          </div>
+        </div>
+        <div class="f-col">
+          <h4>Contact Us</h4>
+          <div class="f-label">Sales Online</div>
+          <p>096 881 2310</p>
+          <p>099 918 215</p>
+          <div class="f-label">Service Center</div>
+          <p>078 888 332</p>
+          <p>087 504 878</p>
+        </div>
+        <div class="f-col">
+          <h4>Customer Service</h4>
+          <a href="services.html">Service Center</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Help</a>
+        </div>
+        <div class="f-col">
+          <h4>My Account</h4>
+          <a href="#">Login</a>
+          <a href="#">My Wishlist</a>
+          <a href="#">Order History</a>
+        </div>
+      </div>
+      <div class="footer-copy">
+        <span>© 2026 LHM Computer — All Rights Reserved.</span>
+        <div class="pay-badges">
+          <span style="color: var(--muted); font-size: 11px">We Accept:</span>
+          <span class="pay-badge">ABA</span>
+          <span class="pay-badge" style="color: #ef4444">Wing</span>
+          <span class="pay-badge" style="color: #ef4444">KHQR</span>
+          <span class="pay-badge" style="color: #3b82f6">VISA</span>
+          <span class="pay-badge">MC</span>
+          <span class="pay-badge" style="color: #0ea5e9">JCB</span>
+        </div>
+      </div>
+    </footer>
+
+    <button class="chat-fab" title="Chat with us">
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+    </button>
+
+    <script src="main.js"></script>
+    <script>
+      /* ════════════════════════════════════════
+         PORTFOLIO PAGE LOGIC
+         ════════════════════════════════════════ */
+
+      // ── Product catalogue (reuse from main.js data or inline) ──
+      // We define PSC_PRODUCTS after main.js loads (allProducts is available)
+      const ITEMS_PER_PAGE = 9;
+
+      // Category mapping for products
+      const PRODUCT_CATS = {
+        "ASUS TUF Gaming A15": "Laptop",
+        "Lenovo Legion": "Laptop",
+        "Lenovo Yoga": "Laptop",
+        "MSI Modern": "Laptop",
+        "MSI Thin": "Laptop",
+        "ASUS Vivobook": "Laptop",
+        "HP Victus": "Laptop",
+        "Logitech G502": "Mouse",
+        "Logitech G733": "Headset",
+        "ROG Swift": "Monitor",
+        "TP-Link Archer": "Networking",
+      };
+
+      function getProductCategory(p) {
+        const name = p.name || "";
+        const brand = p.brand || "";
+        const combined = brand + " " + name;
+        if (/logitech.*g502|g502/i.test(combined)) return "Mouse";
+        if (/logitech.*g733|g733/i.test(combined)) return "Headset";
+        if (/rog.*monitor|swift.*monitor|monitor/i.test(combined))
+          return "Monitor";
+        if (/tp-link|archer|router/i.test(combined)) return "Networking";
+        if (
+          /laptop|legion|vivobook|zenbook|yoga|tuf|victus|modern.*14|thin.*a15|msi.*14/i.test(
+            combined,
+          )
+        )
+          return "Laptop";
+        return "Laptop"; // default
+      }
+
+      // State
+      let state = {
+        category: "all",
+        type: "all",
+        tab: "all",
+        search: "",
+        sort: "default",
+        brands: [],
+        priceMax: 1500,
+        page: 1,
+        view: "grid",
+      };
+
+      let products = [];
+
+      function initPortfolio() {
+        // Wait for main.js to define allProducts
+        if (typeof allProducts === "undefined") return;
+
+        products = allProducts.map((p) => ({
+          ...p,
+          category: getProductCategory(p),
+          priceNum: parseFloat((p.price || "$0").replace(/[^0-9.]/g, "")) || 0,
+        }));
+
+        // Build brand list
+        const brands = [...new Set(products.map((p) => p.brand))].sort();
+        state.brands = brands.map((b) => ({ name: b, checked: false }));
+        renderBrandChecks();
+
+        // Count per category
+        const cats = ["Laptop", "Mouse", "Monitor", "Headset", "Networking"];
+        cats.forEach((cat) => {
+          const el = document.getElementById("count-" + cat);
+          if (el)
+            el.textContent = products.filter((p) => p.category === cat).length;
+        });
+        const allEl = document.getElementById("count-all");
+        if (allEl) allEl.textContent = products.length;
+
+        renderAll();
+      }
+
+      function renderBrandChecks() {
+        const el = document.getElementById("brandCheckList");
+        if (!el) return;
+        el.innerHTML = state.brands
+          .map(
+            (b, i) => `
+          <label class="brand-check-item">
+            <input type="checkbox" ${b.checked ? "checked" : ""}
+              onchange="toggleBrand(${i}, this.checked)">
+            <span>${b.name}</span>
+          </label>
+        `,
+          )
+          .join("");
+      }
+
+      function getFiltered() {
+        let list = [...products];
+
+        // category sidebar
+        if (state.category !== "all") {
+          list = list.filter((p) => p.category === state.category);
+        }
+        // type sidebar
+        if (state.type !== "all") {
+          list = list.filter((p) => p.badge === state.type);
+        }
+        // tab
+        if (state.tab === "laptop") {
+          list = list.filter((p) => p.category === "Laptop");
+        } else if (state.tab === "gaming") {
+          list = list.filter((p) =>
+            /gaming|tuf|legion|rtx|rog/i.test(p.name + p.brand),
+          );
+        } else if (state.tab === "accessories") {
+          list = list.filter((p) =>
+            ["Mouse", "Headset", "Monitor"].includes(p.category),
+          );
+        } else if (state.tab === "networking") {
+          list = list.filter((p) => p.category === "Networking");
+        }
+        // brand checkboxes
+        const checkedBrands = state.brands
+          .filter((b) => b.checked)
+          .map((b) => b.name);
+        if (checkedBrands.length > 0) {
+          list = list.filter((p) => checkedBrands.includes(p.brand));
+        }
+        // price
+        list = list.filter((p) => p.priceNum <= state.priceMax);
+        // search
+        if (state.search.trim()) {
+          const q = state.search.toLowerCase();
+          list = list.filter((p) =>
+            (p.name + " " + p.brand).toLowerCase().includes(q),
+          );
+        }
+        // sort
+        if (state.sort === "price-asc")
+          list.sort((a, b) => a.priceNum - b.priceNum);
+        else if (state.sort === "price-desc")
+          list.sort((a, b) => b.priceNum - a.priceNum);
+        else if (state.sort === "brand")
+          list.sort((a, b) => a.brand.localeCompare(b.brand));
+        else if (state.sort === "new")
+          list.sort(
+            (a, b) => (b.badge === "new" ? 1 : 0) - (a.badge === "new" ? 1 : 0),
+          );
+        else if (state.sort === "sale")
+          list.sort((a, b) => (b.old ? 1 : 0) - (a.old ? 1 : 0));
+
+        return list;
+      }
+
+      function renderAll() {
+        const filtered = getFiltered();
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / ITEMS_PER_PAGE));
+        if (state.page > totalPages) state.page = 1;
+
+        const start = (state.page - 1) * ITEMS_PER_PAGE;
+        const paginated = filtered.slice(start, start + ITEMS_PER_PAGE);
+
+        // Result count
+        const countEl = document.getElementById("resultCount");
+        if (countEl)
+          countEl.innerHTML = `Showing <strong>${paginated.length}</strong> of <strong>${total}</strong> products`;
+
+        // Product grid
+        const grid = document.getElementById("portfolioGrid");
+        if (!grid) return;
+
+        const badgeMap = { new: "b-new", hot: "b-hot", sale: "b-sale" };
+
+        if (paginated.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <p>No products found. Try adjusting your filters.</p>
+            </div>`;
+        } else {
+          grid.innerHTML = paginated
+            .map(
+              (p) => `
+            <div class="prod-card">
+              ${p.badge ? `<div class="prod-badge ${badgeMap[p.badge]}">${p.badge}</div>` : ""}
+              <div class="prod-img-wrap">
+                <img class="prod-img" src="${p.img}" alt="${p.brand}"
+                  onerror="this.parentElement.style.background='var(--bg4)'">
+              </div>
+              <div class="prod-brand">${p.brand}</div>
+              <div class="prod-name">${p.name}</div>
+              <div class="prod-price">${p.price}${p.old ? `<s>${p.old}</s>` : ""}</div>
+              <div class="prod-actions">
+                <button class="btn-icon" title="Add to cart">
+                  <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                </button>
+                <button class="btn-icon" title="Wishlist">
+                  <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+                <button class="btn-details">Details</button>
+              </div>
+            </div>`,
+            )
+            .join("");
+        }
+
+        // Pagination
+        renderPagination(totalPages);
+        renderActiveFilters();
+      }
+
+      function renderPagination(totalPages) {
+        const pg = document.getElementById("pagination");
+        if (!pg || totalPages <= 1) {
+          if (pg) pg.innerHTML = "";
+          return;
+        }
+
+        let html = `
+          <button class="pg-btn" onclick="goPage(${state.page - 1})" ${state.page === 1 ? "disabled" : ""}>
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>`;
+
+        for (let i = 1; i <= totalPages; i++) {
+          if (
+            totalPages > 7 &&
+            Math.abs(i - state.page) > 2 &&
+            i !== 1 &&
+            i !== totalPages
+          ) {
+            if (i === 2 || i === totalPages - 1)
+              html += `<span class="pg-btn" style="cursor:default;opacity:.4">…</span>`;
+            continue;
+          }
+          html += `<button class="pg-btn ${i === state.page ? "active" : ""}" onclick="goPage(${i})">${i}</button>`;
+        }
+
+        html += `
+          <button class="pg-btn" onclick="goPage(${state.page + 1})" ${state.page === totalPages ? "disabled" : ""}>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>`;
+
+        pg.innerHTML = html;
+      }
+
+      function renderActiveFilters() {
+        const el = document.getElementById("activeFilters");
+        if (!el) return;
+        const tags = [];
+        if (state.category !== "all")
+          tags.push({
+            label: state.category,
+            clear: () => {
+              state.category = "all";
+              document
+                .querySelectorAll("[data-cat]")
+                .forEach((e) => e.classList.remove("active"));
+              document
+                .querySelector("[data-cat='all']")
+                ?.classList.add("active");
+            },
+          });
+        if (state.type !== "all")
+          tags.push({
+            label: state.type.toUpperCase(),
+            clear: () => {
+              state.type = "all";
+              document
+                .querySelectorAll("[data-type]")
+                .forEach((e) => e.classList.remove("active"));
+              document
+                .querySelector("[data-type='all']")
+                ?.classList.add("active");
+            },
+          });
+        if (state.tab !== "all")
+          tags.push({
+            label: "Tab: " + state.tab,
+            clear: () => {
+              state.tab = "all";
+              document
+                .querySelectorAll("[data-tab]")
+                .forEach((e) => e.classList.remove("active"));
+              document
+                .querySelector("[data-tab='all']")
+                ?.classList.add("active");
+            },
+          });
+        if (state.search)
+          tags.push({
+            label: `"${state.search}"`,
+            clear: () => {
+              state.search = "";
+              document.getElementById("searchInput").value = "";
+            },
+          });
+        const checkedBrands = state.brands.filter((b) => b.checked);
+        checkedBrands.forEach((b, i) =>
+          tags.push({
+            label: b.name,
+            clear: () => {
+              b.checked = false;
+              renderBrandChecks();
+            },
+          }),
+        );
+        if (state.priceMax < 1500)
+          tags.push({
+            label: `≤ $${state.priceMax}`,
+            clear: () => {
+              state.priceMax = 1500;
+              document.getElementById("priceSlider").value = 1500;
+              document.getElementById("priceMax").value = 1500;
+            },
+          });
+
+        el.innerHTML = tags
+          .map(
+            (t, i) => `
+          <div class="active-filter-tag" onclick="clearTag(${i})">
+            ${t.label} <span>×</span>
+          </div>`,
+          )
+          .join("");
+
+        // Store clear functions
+        el._clearFns = tags.map((t) => t.clear);
+      }
+
+      // ── Event handlers ──
+      function filterByCategory(cat, el) {
+        state.category = cat;
+        state.page = 1;
+        document
+          .querySelectorAll("[data-cat]")
+          .forEach((e) => e.classList.remove("active"));
+        el.classList.add("active");
+        renderAll();
+      }
+
+      function filterByType(type, el) {
+        state.type = type;
+        state.page = 1;
+        document
+          .querySelectorAll("[data-type]")
+          .forEach((e) => e.classList.remove("active"));
+        el.classList.add("active");
+        renderAll();
+      }
+
+      function handleTab(tab, el) {
+        state.tab = tab;
+        state.page = 1;
+        document
+          .querySelectorAll("[data-tab]")
+          .forEach((e) => e.classList.remove("active"));
+        el.classList.add("active");
+        renderAll();
+      }
+
+      function toggleBrand(idx, checked) {
+        state.brands[idx].checked = checked;
+        state.page = 1;
+        renderAll();
+      }
+
+      function onSearch(val) {
+        state.search = val;
+        state.page = 1;
+        renderAll();
+      }
+
+      function onSort(val) {
+        state.sort = val;
+        state.page = 1;
+        renderAll();
+      }
+
+      function onPriceSlide(val) {
+        state.priceMax = parseInt(val);
+        document.getElementById("priceMax").value = val;
+        state.page = 1;
+        renderAll();
+      }
+
+      function onPriceInput() {
+        const max = parseInt(document.getElementById("priceMax").value) || 1500;
+        state.priceMax = max;
+        document.getElementById("priceSlider").value = max;
+        state.page = 1;
+        renderAll();
+      }
+
+      function goPage(p) {
+        state.page = p;
+        renderAll();
+        document
+          .querySelector(".portfolio-main")
+          .scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function setView(v) {
+        state.view = v;
+        const grid = document.getElementById("portfolioGrid");
+        const btnGrid = document.getElementById("viewGrid");
+        const btnList = document.getElementById("viewList");
+        if (v === "list") {
+          grid.classList.add("view-list");
+          btnGrid.classList.remove("active");
+          btnList.classList.add("active");
+        } else {
+          grid.classList.remove("view-list");
+          btnGrid.classList.add("active");
+          btnList.classList.remove("active");
+        }
+      }
+
+      function clearTag(i) {
+        const el = document.getElementById("activeFilters");
+        if (el && el._clearFns && el._clearFns[i]) {
+          el._clearFns[i]();
+          state.page = 1;
+          renderAll();
+        }
+      }
+
+      function resetFilters() {
+        state.category = "all";
+        state.type = "all";
+        state.tab = "all";
+        state.search = "";
+        state.sort = "default";
+        state.priceMax = 1500;
+        state.page = 1;
+        state.brands.forEach((b) => (b.checked = false));
+        document.getElementById("searchInput").value = "";
+        document.getElementById("sortSelect").value = "default";
+        document.getElementById("priceSlider").value = 1500;
+        document.getElementById("priceMax").value = 1500;
+        document
+          .querySelectorAll("[data-cat]")
+          .forEach((e) => e.classList.remove("active"));
+        document.querySelector("[data-cat='all']")?.classList.add("active");
+        document
+          .querySelectorAll("[data-type]")
+          .forEach((e) => e.classList.remove("active"));
+        document.querySelector("[data-type='all']")?.classList.add("active");
+        document
+          .querySelectorAll("[data-tab]")
+          .forEach((e) => e.classList.remove("active"));
+        document.querySelector("[data-tab='all']")?.classList.add("active");
+        renderBrandChecks();
+        renderAll();
+      }
+
+      // ── Init after DOM + main.js ready ──
+      document.addEventListener("DOMContentLoaded", () => {
+        // Small delay so main.js DOMContentLoaded runs first
+        setTimeout(initPortfolio, 50);
+      });
+    </script>
+  </body>
+</html>

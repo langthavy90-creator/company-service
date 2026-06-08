@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Service Center — PSC Computer</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@700;900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <span><span class="topbar-dot"></span>Open Now</span>
+        <span>Sales: 096 881 2310 &nbsp;|&nbsp; 099 918 215</span>
+        <span>Service: 078 888 332 &nbsp;|&nbsp; 087 504 878</span>
+      </div>
+      <div class="topbar-right">
+        <a href="services.html">Service Center</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Help</a>
+        <a href="#">Login</a>
+      </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav>
+      <div class="nav-inner">
+        <a class="logo" href="index.html"
+          >LHM<span>.</span><sub>Computer</sub></a
+        >
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="portfolio.html">Products</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="portfolio.html" class="nav-promo">Promotion</a></li>
+          <li><a href="services.html" class="active">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div style="flex: 1"></div>
+        <div class="nav-icons">
+          <button class="nav-btn" title="Search">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+          </button>
+          <button class="nav-btn" title="Cart">
+            <svg viewBox="0 0 24 24">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span class="badge cart-badge">0</span>
+          </button>
+          <!-- ✅ បន្ថែម Wishlist button ឲ្យ consistent -->
+          <button class="nav-btn" title="Wishlist">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+            <span class="badge">0</span>
+          </button>
+          <button class="nav-btn" title="Account">
+            <svg viewBox="0 0 24 24">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span>Service Center</span>
+      </div>
+      <h1>Service <span>Center</span></h1>
+      <p>
+        បច្ចេកទេសជំនាញដែលមានការទទួលស្គាល់ ការដំណើរការរហ័ស គ្រឿងបន្លាស់ពិតប្រាកដ។
+        យកឧបករណ៍របស់អ្នកមក ឬហៅទូរស័ព្ទមកយើង — យើងនឹងថែរក្សាដោះស្រាយឱ្យអ្នក។
+      </p>
+    </div>
+
+    <!-- BRAND MARQUEE -->
+    <div class="marquee-bar">
+      <div class="marquee-track" id="marquee"></div>
+    </div>
+
+    <!-- SERVICE STATS -->
+    <div class="section">
+      <div class="stat-strip">
+        <div class="stat-item">
+          <div class="stat-num">24h</div>
+          <div class="stat-label">Average Turnaround</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">98%</div>
+          <div class="stat-label">Customer Satisfaction</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">12+</div>
+          <div class="stat-label">Certified Technicians</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">Free</div>
+          <div class="stat-label">Diagnostic Check</div>
+        </div>
+      </div>
+
+      <!-- SERVICES GRID -->
+      <div class="sec-header" style="margin-top: 8px">
+        <div class="sec-title">What We Repair</div>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+              <line x1="8" y1="21" x2="16" y2="21" />
+              <line x1="12" y1="17" x2="12" y2="21" />
+            </svg>
+          </div>
+          <h3>Laptop Repair</h3>
+          <p>
+            ការជំនួសអេក្រង់ គ្រាប់ចុច មាតាបត្តា រន្ធសាក ថ្មអគ្គិសនី
+            និងការធ្វើរោគវិនិច្ឆ័យផ្នែករឹងពេញលេញ សម្រាប់ម៉ាកយីហោធំៗទាំងអស់។
+          </p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="20" rx="2" />
+              <line x1="9" y1="2" x2="9" y2="22" />
+              <line x1="15" y1="2" x2="15" y2="22" />
+              <line x1="2" y1="9" x2="22" y2="9" />
+              <line x1="2" y1="15" x2="22" y2="15" />
+            </svg>
+          </div>
+          <h3>Desktop &amp; PC Build</h3>
+          <p>
+            ការបង្កើតកុំព្យូទ័រតាមបំណង ការធ្វើឱ្យប្រសើរឡើងនូវសមាសភាគ (RAM, SSD,
+            GPU) ការជំនួសប្រភពថាមពល និងការសម្អាតប្រព័ន្ធពេញលេញ។
+          </p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83" />
+            </svg>
+          </div>
+          <h3>Software &amp; OS</h3>
+          <p>
+            ការដំឡើងវីនដូឡើងវិញ ការធ្វើបច្ចុប្បន្នភាពដ្រាយវើ
+            ការលុបបំបាត់មេរោគ/មេរោគព្យាបាទ ការស្តារទិន្នន័យឡើងវិញ
+            និងការដោះស្រាយបញ្ហាសូហ្វវែរ។
+          </p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+              <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+              <line x1="12" y1="20" x2="12.01" y2="20" />
+            </svg>
+          </div>
+          <h3>Networking Setup</h3>
+          <p>
+            ការកំណត់រចនាសម្ព័ន្ធរ៉ោតទ័រ Wi-Fi ការដើរខ្សែ LAN ការដំឡើង MikroTik
+            និង TP-Link សម្រាប់គ្រួសារ និងអាជីវកម្មខ្នាតតូច។
+          </p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24">
+              <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+              <path
+                d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+            </svg>
+          </div>
+          <h3>Printer Service</h3>
+          <p>
+            ការសម្អាតក្បាលបោះពុម្ព ការបំពេញទឹកថ្នាំ ការជួសជុលក្រដាសជាប់គាំង
+            និងការដំឡើងដ្រាយវើសម្រាប់ម៉ាស៊ីនបោះពុម្ព Canon, HP និង Epson។
+          </p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+              <polyline points="10 9 9 9 8 9" />
+            </svg>
+          </div>
+          <h3>Data Recovery</h3>
+          <p>
+            ការស្តារឯកសារដែលបាត់បង់ដោយជំនាញពីថាសរឹងដែលខូច SSD
+            និងឧបករណ៍ផ្ទុកទិន្នន័យដែលខូចខាត។
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="strip-dark">
+      <div class="section">
+        <div class="sec-header">
+          <div class="sec-title">How It Works</div>
+        </div>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+          ">
+          <div style="padding: 24px 16px">
+            <div
+              style="
+                font-family: &quot;Orbitron&quot;, sans-serif;
+                font-size: 32px;
+                font-weight: 900;
+                color: var(--blue);
+                margin-bottom: 12px;
+              ">
+              01
+            </div>
+            <div
+              style="
+                font-family: &quot;Rajdhani&quot;, sans-serif;
+                font-size: 15px;
+                font-weight: 700;
+                color: var(--white);
+                margin-bottom: 8px;
+              ">
+              Bring Your Device
+            </div>
+            <p
+              style="font-size: 12.5px; color: var(--muted2); line-height: 1.7">
+              Walk in or call ahead. Our reception desk is open every day 8 AM –
+              6 PM.
+            </p>
+          </div>
+          <div style="padding: 24px 16px">
+            <div
+              style="
+                font-family: &quot;Orbitron&quot;, sans-serif;
+                font-size: 32px;
+                font-weight: 900;
+                color: var(--blue);
+                margin-bottom: 12px;
+              ">
+              02
+            </div>
+            <div
+              style="
+                font-family: &quot;Rajdhani&quot;, sans-serif;
+                font-size: 15px;
+                font-weight: 700;
+                color: var(--white);
+                margin-bottom: 8px;
+              ">
+              Free Diagnosis
+            </div>
+            <p
+              style="font-size: 12.5px; color: var(--muted2); line-height: 1.7">
+              We inspect and diagnose the issue at no charge, then provide a
+              clear cost estimate.
+            </p>
+          </div>
+          <div style="padding: 24px 16px">
+            <div
+              style="
+                font-family: &quot;Orbitron&quot;, sans-serif;
+                font-size: 32px;
+                font-weight: 900;
+                color: var(--blue);
+                margin-bottom: 12px;
+              ">
+              03
+            </div>
+            <div
+              style="
+                font-family: &quot;Rajdhani&quot;, sans-serif;
+                font-size: 15px;
+                font-weight: 700;
+                color: var(--white);
+                margin-bottom: 8px;
+              ">
+              Repair &amp; Test
+            </div>
+            <p
+              style="font-size: 12.5px; color: var(--muted2); line-height: 1.7">
+              Our certified technicians repair with genuine parts. All repairs
+              are stress-tested before return.
+            </p>
+          </div>
+          <div style="padding: 24px 16px">
+            <div
+              style="
+                font-family: &quot;Orbitron&quot;, sans-serif;
+                font-size: 32px;
+                font-weight: 900;
+                color: var(--blue);
+                margin-bottom: 12px;
+              ">
+              04
+            </div>
+            <div
+              style="
+                font-family: &quot;Rajdhani&quot;, sans-serif;
+                font-size: 15px;
+                font-weight: 700;
+                color: var(--white);
+                margin-bottom: 8px;
+              ">
+              Collect &amp; Enjoy
+            </div>
+            <p
+              style="font-size: 12.5px; color: var(--muted2); line-height: 1.7">
+              Pick up your device, now running perfectly. 30-day service
+              warranty included.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT CTA -->
+    <div class="section" style="text-align: center">
+      <div
+        class="sec-title"
+        style="justify-content: center; margin-bottom: 16px">
+        Book a Service Appointment
+      </div>
+      <p style="font-size: 13px; color: var(--muted2); margin-bottom: 28px">
+        Call our service hotline or drop by our store in Phnom Penh.
+      </p>
+      <div
+        style="
+          display: flex;
+          gap: 16px;
+          justify-content: center;
+          flex-wrap: wrap;
+        ">
+        <a
+          href="tel:078888332"
+          style="
+            background: var(--blue);
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-family: &quot;Rajdhani&quot;, sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 14px;
+            transition: background 0.2s;
+          "
+          onmouseover="this.style.background = 'var(--blue-d)'"
+          onmouseout="this.style.background = 'var(--blue)'"
+          >📞 078 888 332</a
+        >
+        <a
+          href="tel:087504878"
+          style="
+            background: var(--bg3);
+            color: var(--text);
+            padding: 12px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-family: &quot;Rajdhani&quot;, sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 14px;
+            border: 1px solid var(--border2);
+          "
+          >📞 087 504 878</a
+        >
+        <a
+          href="contact.html"
+          style="
+            background: var(--bg3);
+            color: var(--blue-g);
+            padding: 12px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-family: &quot;Rajdhani&quot;, sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 14px;
+            border: 1px solid var(--border2);
+          "
+          >✉ Send a Message</a
+        >
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-brands">
+        <span class="fb">Panasonic</span><span class="fb">TP-Link</span>
+        <span class="fb">MikroTik</span><span class="fb">Canon</span>
+        <span class="fb">Logitech</span><span class="fb">Onten</span>
+        <span class="fb">ASUS</span><span class="fb">MSI</span>
+        <span class="fb">Lenovo</span><span class="fb">HP</span>
+      </div>
+      <!-- ✅ បន្ថែម footer-social ឲ្យ consistent -->
+      <div class="footer-social">
+        <h3>Social Media</h3>
+        <div class="soc-icons">
+          <div class="soc-icon">
+            <svg viewBox="0 0 24 24" fill="#ef4444">
+              <path
+                d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.57 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.96-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+              <polygon
+                fill="#fff"
+                points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" /></svg
+            ><span>YouTube</span>
+          </div>
+          <div class="soc-icon">
+            <svg viewBox="0 0 24 24" fill="#2AABEE">
+              <path
+                d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z" /></svg
+            ><span>Telegram</span>
+          </div>
+          <div class="soc-icon">
+            <svg viewBox="0 0 24 24" fill="#1877F2">
+              <path
+                d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796V24C19.612 23.094 24 18.1 24 12.073z" /></svg
+            ><span>Facebook</span>
+          </div>
+          <div class="soc-icon">
+            <svg viewBox="0 0 24 24" fill="#fff">
+              <path
+                d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V9.8a8.18 8.18 0 0 0 4.78 1.52V7.87a4.85 4.85 0 0 1-1.01-.18z" /></svg
+            ><span>TikTok</span>
+          </div>
+          <div class="soc-icon">
+            <svg viewBox="0 0 24 24" fill="#fff">
+              <path
+                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg
+            ><span>Twitter</span>
+          </div>
+          <div class="soc-icon">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="url(#ig2)"
+              stroke-width="1.8">
+              <defs>
+                <linearGradient id="ig2" x1="0" y1="24" x2="24" y2="0">
+                  <stop offset="0%" stop-color="#f09433" />
+                  <stop offset="50%" stop-color="#dc2743" />
+                  <stop offset="100%" stop-color="#bc1888" />
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg
+            ><span>Instagram</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-grid">
+        <div>
+          <span class="f-logo">LHM<span>.</span></span>
+          <div class="f-sub">Computer</div>
+          <div class="f-hours">
+            Opening Hours:<br />Every Day, 8:00 AM to 6:00 PM.
+          </div>
+        </div>
+        <div class="f-col">
+          <h4>Contact Us</h4>
+          <div class="f-label">Sales Online</div>
+          <p>096 881 2310</p>
+          <p>099 918 215</p>
+          <div class="f-label">Service Center</div>
+          <p>078 888 332</p>
+          <p>087 504 878</p>
+        </div>
+        <div class="f-col">
+          <h4>Customer Service</h4>
+          <a href="services.html">Service Center</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Help</a>
+        </div>
+        <div class="f-col">
+          <h4>My Account</h4>
+          <a href="#">Login</a>
+          <a href="#">My Wishlist</a>
+          <a href="#">Order History</a>
+        </div>
+      </div>
+      <div class="footer-copy">
+        <span>© 2026 LHM Computer — All Rights Reserved.</span>
+        <div class="pay-badges">
+          <span style="color: var(--muted); font-size: 11px">We Accept:</span>
+          <span class="pay-badge">ABA</span>
+          <span class="pay-badge" style="color: #ef4444">Wing</span>
+          <span class="pay-badge" style="color: #ef4444">KHQR</span>
+          <span class="pay-badge" style="color: #3b82f6">VISA</span>
+          <span class="pay-badge">MC</span>
+          <span class="pay-badge" style="color: #0ea5e9">JCB</span>
+        </div>
+      </div>
+    </footer>
+
+    <button class="chat-fab" title="Chat with us">
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+    </button>
+
+    <script src="main.js"></script>
+  </body>
+</html>
